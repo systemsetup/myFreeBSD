@@ -143,7 +143,7 @@ pkg install openscad
 pkg install mpv
 ```
 ## 5. QMK Keyboard
-[Install package](https://docs.qmk.fm/newbs_getting_started) for `QMK CLI`
+[Install package](https://docs.qmk.fm/newbs_getting_started#set-up-your-environment) for `QMK CLI`
 ```
 pkg install -g "py*-qmk"
 ```
