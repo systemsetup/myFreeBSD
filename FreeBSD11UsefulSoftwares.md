@@ -175,4 +175,4 @@ will result in
 Would you like to clone qmk/qmk_firmware to /home/<username>/qmk_firmware? [y/n] y
 Cloning into '/home/<username>/qmk_firmware'...
 ```
-Therefore, pulling into qmk_firmware from multiple github repositories.
+Therefore, pulling in qmk_firmware from multiple github repositories. Depending on your internet this might take some time to complete.
