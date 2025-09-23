@@ -91,6 +91,8 @@ that require newer Java compilers. Then, install [Leiningen](https://leiningen.o
   * Install script method because `pkg` method will marry Leiningen to the openjdkX version it was used to build (at the time of this writing it is opendjdk8). However, script version will only link to the Java path of the home environment. Thus, whatever OpenJDK version is installed and set as the default (if multiple versions are installed) will be used when `lein repl` is called.
   * Edit/write code using intellij as normal user and run leiningen repl as superuser
     - [Set `JAVA_HOME` to latest version in C shell \(see 4.1\)](https://github.com/systemsetup/myFreeBSD/blob/master/FreeBSD10InstallBrowserAndJava.md#change-default-java-version) for superuser. This is not done of the normal user because `intellij` (installation instruction below) at the time of this writing depends on openjdk8 and therefore the home environment under the normal user must have openjdk8 in its Java path.
+  * Why?
+    - Sometimes a clojure project may have dependency (especially Java package) that contains `<SomeClass>.java` that requires newer versions of Java compiler.
 
 #### 2.1.2. Install [`intellij IDEA`](https://www.freshports.org/java/intellij/)
 ```
