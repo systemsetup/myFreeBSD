@@ -151,3 +151,28 @@ To view instruction post-installation
 ```
 pkg info -Dg "py*-qmk"
 ```
+1. Add the user to the "operator" group:
+   
+   ```pw groupmod operator -m <username>```
+  
+2. Add the following ruleset to `vi /etc/devfs.rules`:
+   
+   ```add path 'ttyU*' mode 0660 group operator```
+  
+3. Enable "qmk" ruleset:
+   
+   ```sysrc devfs_set_rulesets+="/dev=qmk"```
+  
+4. Restart the devfs service to load the new rules:
+   
+   ```service devfs restart```
+
+Then,
+```qmk setup```
+will result in
+```
+☒ Could not find qmk_firmware!
+Would you like to clone qmk/qmk_firmware to /home/<username>/qmk_firmware? [y/n] y
+Cloning into '/home/<username>/qmk_firmware'...
+```
+Therefore, pulling into qmk_firmware from multiple github repositories.
