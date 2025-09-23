@@ -176,3 +176,12 @@ Would you like to clone qmk/qmk_firmware to /home/<username>/qmk_firmware? [y/n]
 Cloning into '/home/<username>/qmk_firmware'...
 ```
 Therefore, pulling in qmk_firmware from multiple github repositories. Depending on your internet this might take some time to complete.
+
+Finally, depending on your initial installation state of your PC you may need to
+* Install [pip](https://www.freshports.org/devel/py-pip) as the superuser
+
+  ```pkg install devel/py-pip```
+
+* Update the dependencies for qmk_firmware
+  
+  ```pip install -U -r /usr/home/<username>/qmk_firmware/requirements.txt```
