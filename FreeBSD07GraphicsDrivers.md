@@ -10,6 +10,7 @@ This is done by adding below to `vi /etc/rc.conf`
 ```
 kld_list="nvidia-modeset"
 ```
+**NEVER** put `nvidia_load="YES"` in `/boot/loader.conf`
 ## 1.2. Enable the driver.
 Create the `/xorg.conf.d` directory as follows
 ```
