@@ -64,3 +64,49 @@ then, reboot to enter the updated system.
    cd /usr/doc
    git pull
    ```
+
+### Clear disk space
+Updating FreeBSD overtime can lead to limited disk space because of the Boot Environments (BE) created automatically by the system during updates, rather than ordinary data snapshots.
+1. Check current status
+   ```
+   bectl list
+   ```
+2. Delete old booth environments
+
+   **NEVER destroy** `default` (this is the current active environment marked with `NR` under Active and mounted at /)
+
+   2.1. Target the biggest offenders
+   ```
+   bectl destroy 14.2-RELEASE-p1_2025-04-15_055127
+   ```
+   Delete old ones safely one by one.
+   
+   2.2. `bectl destroy` fails
+
+   Older BE's (like 13.x or 14.x) may not be possible to destroy using `bectl` (because of slight metada mismatch). You can force ZFS to delete using the command
+   ```
+   zfs destroy <name>
+   ```
+3. Verify freed space
+   ```
+   bectl list -D
+   df -h
+   ```
+   or check ZFS's overall space usage
+   ```
+   zfs list -o space <poolname>/ROOT
+   ```
+### [Optional] Get disk info
+1. List all disks
+   ```
+   geom disk list
+   ```
+2. Query specific disk
+   ```
+   diskinfo -v nda0
+   ```
+3. See all mounted file systems
+   ```
+   df
+   df -h  # human-readable
+   ```
