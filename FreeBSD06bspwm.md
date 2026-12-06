@@ -138,7 +138,17 @@ pkg install node
 ```
 npm install -g browser-sync
 ```
-##### 6.1.2.c. Create a launch script
+##### 6.1.2.c. Define a rule
+Edit `vi ~/.config/bspwm/bspwmrc` and add the lines
+```
+# -- HTML Development Workspace --
+# 1. Any Konsole opened while on Desktop 1 stays here
+bspc rule -a Konsole desktop='^1'
+
+# 2. Librewolf browser, and remove "follow" so it doesn't steal focus from editor
+bspc rule -a Librewolf desktop='^1' follow=off
+```
+##### 6.1.2.d. Create a launch script
 `vi ~/workspace-webdev.sh` and enter
 ```
 #!/bin/sh
@@ -173,11 +183,11 @@ bspc node -f east
 # 4. Launch Konsole and immediately run micro
 konsole &
 ```
-##### 6.1.2.d. Make the script executable
+##### 6.1.2.e. Make the script executable
 ```
 chmod +x ~/workspace-webdev.sh
 ```
-##### 6.1.2.e. Bind the script to `sxhkdrc`
+##### 6.1.2.f. Bind the script to `sxhkdrc`
 Edit `vi ~/.config/sxhkd/sxhkdrc` and add the line
 ```
 # launch Web Dev workspace
