@@ -1,4 +1,4 @@
-# bspwm, Binary Space Partitioning Window Manager
+ # bspwm, Binary Space Partitioning Window Manager
 
 ## 1. Install [`bspwm`](https://bspwm.org/), is a lightweight tiling window manager.
 Using [`pkg`](https://www.freshports.org/x11-wm/bspwm/) just do
@@ -121,12 +121,76 @@ Open configuration GUI tool in terminal
 tint2conf
 ```
 
-## 6. Add application menu tool
-### 6.1. Install [`jgmenu`](https://www.freshports.org/x11/jgmenu/) and [`papirus-icon-theme`](https://www.freshports.org/x11-themes/papirus-icon-theme/)
+## 6. Add custom workspaces
+### 6.1. Add window rule for web development
+#### 6.1.1. Install an editor, [`micro`](https://www.freshports.org/editors/micro/)
+```
+pkg install micro
+```
+[`micro`](https://micro-editor.github.io/) is a lightweight editor with syntax highlighting, mouse support, and copy/paste without weird terminal tricks. It runs entirely in the terminal. To launch use command `micro index.html`
+
+#### 6.1.2. Install a live-reloader, [`browser-sync`]()
+##### 6.1.2.a. Install [`node`](https://www.freshports.org/www/node/)
+```
+pkg install node
+```
+##### 6.1.2.b. Install [`browser-sync`](https://browsersync.io/)
+```
+npm install -g browser-sync
+```
+##### 6.1.2.c. Create a launch script
+`vi ~/workspace-webdev.sh` and enter
+```
+#!/bin/sh
+
+# 1. Switch to this Workspace (bspwm Desktop)
+bspc desktop -f '^6'
+
+# --- Editor on the Left + Browser on the Right ---
+# 2. Launch Konsole and immediately run micro
+#konsole -e micro index.html &
+#konsole -e micro &
+
+# --- Browser on the Left + Editor on the Right ---
+# 2. Launch Librewolf browser in private mode
+librewolf --private-window &
+
+# --- Editor on the Left + Browser on the Right ---
+# 3. Wait a split second for the terminal to spawn, then force the split direction
+#sleep 0.5
+#bspc node -f west
+
+# --- Browser on the Left + Editor on the Right ---
+# 3. Wait a split second for the browser to spawn so the next window goes right
+sleep 0.5
+bspc node -f east
+
+# --- Editor on the Left + Browser on the Right ---
+# 4. Launch Librewolf browser in private mode
+#librewolf --private-window &
+
+# --- Browser on the Left + Editor on the Right ---
+# 4. Launch Konsole and immediately run micro
+konsole &
+```
+##### 6.1.2.d. Make the script executable
+```
+chmod +x ~/workspace-webdev.sh
+```
+##### 6.1.2.e. Bind the script to `sxhkdrc`
+Edit `vi ~/.config/sxhkd/sxhkdrc` and add the line
+```
+# launch Web Dev workspace
+super + w
+        ~/workspace-webdev.sh
+```
+
+## 7. Add application menu tool
+### 7.1. Install [`jgmenu`](https://www.freshports.org/x11/jgmenu/) and [`papirus-icon-theme`](https://www.freshports.org/x11-themes/papirus-icon-theme/)
 ```
 pkg install jgmenu papirus-icon-theme
 ```
-### 6.2. Configure `jgmenu`
+### 7.2. Configure `jgmenu`
 ```
 mkdir ~/.config/jgmenu
 ```
@@ -149,12 +213,12 @@ font = sans 10
 menu_margin_x = 10
 menu_margin_y = 30
 ```
-### 6.3. Add `jgmenu` to `tint2`
+### 7.3. Add `jgmenu` to `tint2`
 Edit `vi ~/.config/tint2/tint2rc` such that look for `# Launchers` section then add the line
 ```
 launcher_item_app = jgmenu.desktop
 ```
-### 6.4. Tell `tint2` panel what to draw
+### 7.4. Tell `tint2` panel what to draw
 Edit `vi ~/.config/tint2/tint2rc` and under `# Panel` section make sure the shopping list of `panel_items` contains the letter `L`. For example,
 ```
 panel_items = LTSC
@@ -166,7 +230,7 @@ or `LTSBC` where
 * B = Battery
 * C = Clock
 
-### 6.5. Restart `tint2`
+### 7.5. Restart `tint2`
 ```
 pkill tint2 && tint2 &
 ```
