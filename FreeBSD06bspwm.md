@@ -91,8 +91,12 @@ not function in FreeBSD.
 # (Any other settings you already have...)
 
 # Launch tint2 taskbar in the background
+pkill tint2
 tint2 &
 ```
+Because every time `bspwm` starts it is executed as a shell script, you must tell the script to run `tint2` in the background so that it does not block `bspwm` from starting. This is why `&` is crucial.
+
+Also it is recommended (safer) to use `pkill` before launching `tint2` because restarting `bspwm` without killing the old session might end up with multiple stacked `tint2` bars.
 ### 5.3. Position the `tint2` toolbar
 #### 5.3.a. Open the configuration file
 ```
