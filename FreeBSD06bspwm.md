@@ -35,7 +35,7 @@ super + Return
   xterm
 ```
 ### 4.2. Add window rule
-Add the rules **above** `# Launch tint2 taskbar` section
+Edit `vi ~/.config/bspwm/bspwmrc` file and add the rules **above** `# Launch tint2 taskbar` section
 ```
 # --- Application Rules ---
 # Konsole (Terminal): Floats and follows it if you switch desktops
@@ -65,6 +65,16 @@ bspc rule -a Gimp desktop='^5' state=floating follow=on
 bspc rule -a Inkscape desktop='^5'
 
 # Launch tint2 taskbar in the background
+```
+### 4.3. Add wallpaper
+#### 4.3.a. Install [`feh`](https://www.freshports.org/graphics/feh/)
+```
+pkg install feh
+```
+#### 4.3.b. Add the wallpaper path
+Edit `vi ~/.config/bspwm/bspwmrc` file and **above** `# Launch tint2 taskbar` section add this line
+```
+feh --bg-fill /path/to/your/wallpaper.jpg
 ```
 
 ## 5. Add toolbar
@@ -117,6 +127,18 @@ pkg install jgmenu papirus-icon-theme
 mkdir ~/.config/jgmenu
 ```
 then edit `vi ~/.config/jgmenu/jgmenurc`
+```
+icon_theme = Papirus
+font = sans 10
+
+# Position the menu exactly where the mouse pointer is
+at_pointer = 1
+
+# For Top Tint2 Toolbar
+menu_margin_x = 0
+menu_margin_y = 30
+```
+Alternatively, if you prefer the traditional bottom left menu position
 ```
 icon_theme = Papirus
 font = sans 10
