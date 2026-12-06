@@ -162,7 +162,7 @@ or `LTSBC` where
 * B = Battery
 * C = Clock
 
-#### 6.5. Restart `tint2`
+### 6.5. Restart `tint2`
 ```
 pkill tint2 && tint2 &
 ```
