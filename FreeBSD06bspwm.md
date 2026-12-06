@@ -37,34 +37,25 @@ super + Return
 ### 4.2. Add window rule
 Edit `vi ~/.config/bspwm/bspwmrc` file and add the rules **above** `# Launch tint2 taskbar` section
 ```
-# --- Application Rules ---
-# Konsole (Terminal): Floats and follows it if you switch desktops
-#bspc rule -a Konsole desktop='^1'
-bspc rule -a Konsole state=floating sticky=on
+# --- General Desktop Assignments ---
+# 1. Terminals
+bspc rule -a Konsole desktop='^1'
 
-# Firefox: Tile normally, open on Desktop 2
-bspc rule -a Firefox desktop='^2'
-
-# LibreWolf: Tile normally, open on Desktop 3
-bspc rule -a LibreWolf desktop='^3'
-
-# Kate (Text Editor): Force it to float on Desktop 1
-bspc rule -a kate desktop='^1' state=floating
-
-# Kile (LaTeX Editor): Tile normally, open on Desktop 2
-bspc rule -a kile desktop='^2'
-
-# Okular (PDF Viewer): Force it to float for reading side-by-side
+# 2. Editors & documents
+bspc rule -a kate desktop='^2' state=floating
+bspc rule -a kile desktop='^3'
 bspc rule -a okular state=floating
 
-# IntelliJ IDEA: Tile normally, open on Desktop 4
-bspc rule -a jetbrains-idea desktop='^4'
+# 3. General web browsing (no specific desktop forced)
+bspc rule -a Firefox follow=on
+bspc rule -a Librewolf follow=on
 
-# Graphics (open on Desktop 5, and make GIMP float so it doesn't break)
-bspc rule -a Gimp desktop='^5' state=floating follow=on
-bspc rule -a Inkscape desktop='^5'
+# 4. Code and Graphics
+bspc rule -a jetbrains-idea desktop='^5'
+bspc rule -a Gimp desktop='^6' state=floating follow=on
+bspc rule -a Inkscape desktop='^6'
 
-# Launch tint2 taskbar in the background
+# --- Launch tint2 taskbar in the background ---
 ```
 ### 4.3. Add wallpaper
 #### 4.3.a. Install [`feh`](https://www.freshports.org/graphics/feh/)
@@ -75,6 +66,8 @@ pkg install feh
 Edit `vi ~/.config/bspwm/bspwmrc` file and **above** `# Launch tint2 taskbar` section add this line
 ```
 feh --bg-fill /path/to/your/wallpaper.jpg
+
+# --- Launch tint2 taskbar in the background ---
 ```
 
 ## 5. Add toolbar
@@ -90,7 +83,7 @@ not function in FreeBSD.
 
 # (Any other settings you already have...)
 
-# Launch tint2 taskbar in the background
+# --- Launch tint2 taskbar in the background ---
 pkill tint2
 tint2 &
 ```
@@ -138,15 +131,14 @@ pkg install node
 ```
 npm install -g browser-sync
 ```
-##### 6.1.2.c. Define a rule
+##### 6.1.2.c. Define a rule `webdev`
 Edit `vi ~/.config/bspwm/bspwmrc` and add the lines
 ```
-# -- HTML Development Workspace --
-# 1. Any Konsole opened while on Desktop 1 stays here
-bspc rule -a Konsole desktop='^1'
+# 5. HTML Development Workspace (Desktop 7)
+bspc rule -a Librewolf:webdev desktop='^7' follow=off state=tiled
+bspc rule -a Konsole:webdev desktop='^7' follow=off state=tiled 
 
-# 2. Librewolf browser, and remove "follow" so it doesn't steal focus from editor
-bspc rule -a Librewolf desktop='^1' follow=off
+# --- Launch tint2 taskbar in the background ---
 ```
 ##### 6.1.2.d. Create a launch script
 `vi ~/workspace-webdev.sh` and enter
@@ -154,7 +146,7 @@ bspc rule -a Librewolf desktop='^1' follow=off
 #!/bin/sh
 
 # 1. Switch to this Workspace (bspwm Desktop)
-bspc desktop -f '^6'
+bspc desktop -f '^7'
 
 # --- Editor on the Left + Browser on the Right ---
 # 2. Launch Konsole and immediately run micro
@@ -162,8 +154,8 @@ bspc desktop -f '^6'
 #konsole -e micro &
 
 # --- Browser on the Left + Editor on the Right ---
-# 2. Launch Librewolf browser in private mode
-librewolf --private-window &
+# 2. Launch Librewolf browser in private mode and use webdev rule
+librewolf --private-window -name webdev &
 
 # --- Editor on the Left + Browser on the Right ---
 # 3. Wait a split second for the terminal to spawn, then force the split direction
@@ -172,8 +164,8 @@ librewolf --private-window &
 
 # --- Browser on the Left + Editor on the Right ---
 # 3. Wait a split second for the browser to spawn so the next window goes right
-sleep 0.5
-bspc node -f east
+sleep 1.5
+bspc node -p east
 
 # --- Editor on the Left + Browser on the Right ---
 # 4. Launch Librewolf browser in private mode
@@ -181,7 +173,7 @@ bspc node -f east
 
 # --- Browser on the Left + Editor on the Right ---
 # 4. Launch Konsole and immediately run micro
-konsole &
+konsole -name webdev &
 ```
 ##### 6.1.2.e. Make the script executable
 ```
