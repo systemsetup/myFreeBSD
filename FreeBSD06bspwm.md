@@ -55,6 +55,9 @@ bspc rule -a jetbrains-idea desktop='^5'
 bspc rule -a Gimp desktop='^6' state=floating follow=on
 bspc rule -a Inkscape desktop='^6'
 
+# 5. Media
+bspc rule -a mpv desktop='^7' state=tiled follow=on
+
 # --- Launch tint2 taskbar in the background ---
 ```
 ### 4.3. Add wallpaper
@@ -134,9 +137,9 @@ npm install -g browser-sync
 ##### 6.1.2.c. Define a rule `webdev`
 Edit `vi ~/.config/bspwm/bspwmrc` and add the lines
 ```
-# 5. HTML Development Workspace (Desktop 7)
-bspc rule -a Librewolf:webdev desktop='^7' follow=off state=tiled
-bspc rule -a Konsole:webdev desktop='^7' follow=off state=tiled 
+# 6. HTML Development Workspace (Desktop 8)
+bspc rule -a Librewolf:webdev desktop='^8' follow=off state=tiled
+bspc rule -a Konsole:webdev desktop='^8' follow=off state=tiled 
 
 # --- Launch tint2 taskbar in the background ---
 ```
@@ -146,7 +149,7 @@ bspc rule -a Konsole:webdev desktop='^7' follow=off state=tiled
 #!/bin/sh
 
 # 1. Switch to this Workspace (bspwm Desktop)
-bspc desktop -f '^7'
+bspc desktop -f '^8'
 
 # --- Editor on the Left + Browser on the Right ---
 # 2. Launch Konsole and immediately run micro
