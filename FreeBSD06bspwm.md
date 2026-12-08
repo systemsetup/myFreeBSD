@@ -245,15 +245,6 @@ pkill tint2 && tint2 &
 ```
 pkg install pavucontrol
 ```
-### LaTex Suite
-#### Install [`texlive`](https://www.freshports.org/print/texlive-full/)
-```
-pkg install texlive-full
-```
-#### Install [`kile`](https://www.freshports.org/editors/kile)
-```
-pkg install kile
-```
 ### GUI Editors
 #### Install [`kate`](https://www.freshports.org/editors/kate/)
 ```
