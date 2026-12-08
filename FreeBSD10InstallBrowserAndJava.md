@@ -23,23 +23,28 @@ pkg install icedtea-web
 pkg install firefox
 ```
 
-4. Install [thunderbird](http://www.freshports.org/mail/thunderbird)
+4. Install [librewolf](https://www.freshports.org/www/librewolf/).
+```
+pkg install librewolf
+```
+
+5. Install [thunderbird](http://www.freshports.org/mail/thunderbird)
 ```
 pkg install thunderbird
 ```
 
-5. Install [chrome](http://www.freshports.org/www/chromium)
+6. Install [chrome](http://www.freshports.org/www/chromium)
 ```
 pkg install chromium
 ```
 Note that the [executable is actually chrome and not chromium.](https://www.freebsd.org/doc/en_US.ISO8859-1/books/handbook/desktop-browsers.html)
 
-6. Install [surf](https://www.freshports.org/www/surf)
+7. Install [surf](https://www.freshports.org/www/surf)
 ```
 pkg install surf-browser
 ```
 
-7. Install [lynx](https://www.freshports.org/www/lynx/) if all the above browsers are resource hungry.
+8. Install [lynx](https://www.freshports.org/www/lynx/) if all the above browsers are resource hungry.
 ```
 pkg install lynx
 ```
