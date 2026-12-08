@@ -125,7 +125,7 @@ pkg install micro
 ```
 [`micro`](https://micro-editor.github.io/) is a lightweight editor with syntax highlighting, mouse support, and copy/paste without weird terminal tricks. It runs entirely in the terminal. To launch use command `micro index.html`
 
-#### 6.1.2. Install a live-reloader, [`browser-sync`]()
+#### 6.1.2. Install a live-reloader, [`browser-sync`](https://browsersync.io/)
 ##### 6.1.2.a. Install [`node`](https://www.freshports.org/www/node/)
 ```
 pkg install node
@@ -189,6 +189,28 @@ Edit `vi ~/.config/sxhkd/sxhkdrc` and add the line
 super + w
         ~/workspace-webdev.sh
 ```
+### 6.2. Run
+#### 6.2.1. Open the Desktop
+Based on how we defined the keyboard binding (in `sxhkdrc`)
+```
+super + w
+```
+#### 6.2.2. Start [`browser-sync`](https://browsersync.io/)
+On the open terminal (provided you are in the desired folder location) run
+```
+browser-sync start --server --files "**/*.html" "**/*.css" --no-open
+```
+#### 6.2.3. Manually enter the local address
+In the open private Librewolf browser enter
+```
+http://localhost:3000
+```
+#### 6.2.4. Start developing
+Open the desired file to edit
+```
+micro desired.html
+```
+Then, every time you hit `Ctrl + S` in `micro` Librewolf will instantly update.
 
 ## 7. Add application menu tool
 ### 7.1. Install [`jgmenu`](https://www.freshports.org/x11/jgmenu/) and [`papirus-icon-theme`](https://www.freshports.org/x11-themes/papirus-icon-theme/)
@@ -238,6 +260,28 @@ or `LTSBC` where
 ### 7.5. Restart `tint2`
 ```
 pkill tint2 && tint2 &
+```
+
+## bspwm Tiling Operations
+### Move from one desktop to another
+#### Sequential move
+To move backward (from current desktop)
+```
+super + [
+```
+To move forward (from current desktop)
+```
+super + ]
+```
+#### Move to desired desktop
+To move to Desktop 7
+```
+super + 7
+```
+#### Move a window to desired desktop
+To move a window (say, browser), highlight it (click it or `super + h/j/k/l`) and move it to Desktop 7
+```
+super + Shift + 7
 ```
 
 ## Miscellaneous Applications
