@@ -240,6 +240,26 @@ or `LTSBC` where
 pkill tint2 && tint2 &
 ```
 
+## Miscellaneous Applications
+### Volume Control, install [`pavucontrol`](https://www.freshports.org/audio/pavucontrol/)
+```
+pkg install pavucontrol
+```
+### LaTex Suite
+#### Install [`texlive`](https://www.freshports.org/print/texlive-full/)
+```
+pkg install texlive-full
+```
+#### Install [`kile`](https://www.freshports.org/editors/kile)
+```
+pkg install kile
+```
+### GUI Editors
+#### Install [`kate`](https://www.freshports.org/editors/kate/)
+```
+pkg install kate
+```
+
 ## [Optional] Troubleshoot
 ### 1. Spawn a terminal from `.xinitrc`
 ```
